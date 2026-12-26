@@ -85,6 +85,7 @@ def check_history(root):
             if RISKY_NAME.search(name.rsplit("/", 1)[-1]):
                 found.add(f"[历史敏感文件] 存档里有过：{name}")
         log = git(root, "log", "--all", "-p", "--no-color", "--no-ext-diff", "--format=%B")
+        log = re.sub(r"(?m)^[+-]", "", log)  # 去掉差异标记，免得和内容连在一起被误认
         for kind, value, _ in scan(log):
             found.add(f"[历史里的{kind}] {mask(value)}")
         return sorted(found), "存档历史也查过了。"
