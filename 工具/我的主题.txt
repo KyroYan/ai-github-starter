@@ -1,0 +1,8 @@
+# 每行一个主题，格式是：名称 | 英文搜索词
+# 行首有 # 的不会生效。去掉 # 就能启用，也可以自己加，最多 6 个。
+# 搜索词用英文更容易找到结果。几个词之间用 OR，表示有一个就算。
+#
+# 学语言 | "language learning" OR flashcards
+# 做视频 | "video editing" OR subtitles
+# 整理笔记 | "note taking" OR markdown
+# 家庭影音 | self-hosted OR "media server"

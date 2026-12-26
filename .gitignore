@@ -1,0 +1,15 @@
+# 密钥和本机设置
+.env
+.env.*
+*.pem
+*.key
+
+# 试用的陌生项目不存档
+下载项目/
+
+# 程序自动生成的文件
+__pycache__/
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
