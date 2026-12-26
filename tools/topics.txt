@@ -1,0 +1,13 @@
+# One topic per line: name | English search words
+# 每行一个主题：名称 | 英文搜索词
+#
+# Lines starting with # are ignored. Remove the # to use one, or add your own, up to 6.
+# 行首有 # 的不会生效。去掉 # 就能启用，也可以自己加，最多 6 个。
+#
+# OR means any of the words will do.
+# 几个词之间用 OR，表示有一个就算。
+#
+# Languages | "language learning" OR flashcards
+# Video | "video editing" OR subtitles
+# Notes | "note taking" OR markdown
+# Home media | self-hosted OR "media server"

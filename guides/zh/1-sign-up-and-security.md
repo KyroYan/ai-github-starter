@@ -39,6 +39,6 @@
 
 能登录 GitHub，双重验证已打开，两个邮箱选项都勾上，恢复码已收好。
 
-下一步：回到 [首页的第 2 步](../README.md#开始三步)，复制一份给自己，然后看 [让 AI 连上 GitHub](2-让AI连上GitHub.md)。
+下一步：回到 [首页的第 2 步](../../README.zh-CN.md#开始三步)，复制一份给自己，然后看 [让 AI 连上 GitHub](2-connect-your-ai.md)。
 
 官方说明：[注册账号](https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github) · [双重验证](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication) · [邮箱设置](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)

@@ -1,75 +1,76 @@
-# 零基础 GitHub 运营包
+# AI GitHub Starter
 
-**不会写代码，也能靠一个 AI 把自己的 GitHub 管起来。**
+**English** | [简体中文](README.zh-CN.md)
 
-你负责做决定，AI 负责动手。你不用背命令，也不用先弄懂 Git。
+**Run your own GitHub with the help of an AI agent, even if you have never written a line of code.**
 
-> **English:** A starter kit for complete beginners who want to run their own GitHub with the help of an AI agent (Claude, Codex, Gemini, Cursor or others). It contains step-by-step guides, a rule file your agent reads (`AGENTS.md`), ready-made templates, a pre-publish privacy check and a daily "interesting repos" digest. The guides are in Chinese for now.
+You make the decisions. Your AI does the work. You don't need to memorize commands or understand Git first.
 
-## 跟着做完，你会有
+## What you will have at the end
 
-- 一个设好安全保护的 GitHub 账号
-- 一个只有你能看到的私有仓库，所有东西都有存档，改坏了能找回
-- 一个知道规矩的 AI：公开、合并、删除之前一定先问你
-- 一个像样的个人主页，和你的第一个公开项目
-- 每天一份为你挑选的 GitHub 寻宝日报
+- A GitHub account with its security settings turned on
+- A private repository that only you can see, where every change is saved and can be undone
+- An AI that knows the rules: it always asks before it publishes, merges or deletes anything
+- A tidy profile page and your first public project
+- A daily digest of GitHub projects picked for you
 
-## 开始：三步
+## Get started in three steps
 
-**第 1 步：注册 GitHub，打开安全保护。** 这一步只能你自己做，照着 [教程 1](教程/1-注册和安全.md) 点。
+**Step 1: Sign up for GitHub and turn on the security settings.** Only you can do this one. Follow [Guide 1](guides/en/1-sign-up-and-security.md).
 
-**第 2 步：复制一份给自己。** 登录后回到本页，点文件列表上方的 **Use this template** → **Create a new repository**，名字填 `my-github`，可见范围选 **Private（私有）**，再点 **Create repository from template**。
+**Step 2: Make your own copy.** Sign in, come back to this page, and click **Use this template** → **Create a new repository** above the file list. Name it `my-github`, choose **Private**, then click **Create repository from template**.
 
-**第 3 步：让 AI 接手。** 照着 [教程 2](教程/2-让AI连上GitHub.md) 把 AI 连到你刚复制的 `my-github`，然后把这句话发给它：
+**Step 3: Hand over to your AI.** Follow [Guide 2](guides/en/2-connect-your-ai.md) to connect your AI to `my-github`, then send it this:
 
 ```text
-请读我 my-github 仓库里的 AGENTS.md，按里面的规则当我的 GitHub 运营官。我是纯新手，先看看我做到哪一步了，再带我做下一步，一次只带一步。
+Please read AGENTS.md in my my-github repository and act as my GitHub operator under those rules. I am a complete beginner. Check which step I have reached, then walk me through the next one, one step at a time.
 ```
 
-后面的事，跟着 AI 走就行。
+From here, just follow your AI.
 
-## 全部教程
+## All guides
 
-| 教程 | 做完的标志 |
+| Guide | You are done when |
 |---|---|
-| [1. 注册和安全](教程/1-注册和安全.md) | 能登录，双重验证和邮箱保护都打开了 |
-| [2. 让 AI 连上 GitHub](教程/2-让AI连上GitHub.md) | AI 能说出你的私有仓库里有哪些文件 |
-| [3. 存第一个档，再回档一次](教程/3-存档和回档.md) | 你亲眼看到改动被存下，又被找回 |
-| [4. 布置门面](教程/4-布置门面.md) | 别人打开你的主页，知道你是谁、在做什么 |
-| [5. 公开第一个项目](教程/5-公开第一个项目.md) | 检查通过，你点头后才公开 |
-| [6. 每日寻宝和试用](教程/6-每日寻宝和试用.md) | 收到第一份日报 |
-| [7. 日常运维](教程/7-日常运维.md) | 每周花几分钟做一次体检 |
+| [1. Sign up and security](guides/en/1-sign-up-and-security.md) | You can sign in, and two-factor authentication and email privacy are on |
+| [2. Connect your AI](guides/en/2-connect-your-ai.md) | Your AI can tell you which files are in your private repository |
+| [3. Save once, then undo](guides/en/3-save-and-undo.md) | You have seen a change saved and then brought back |
+| [4. Set up your profile](guides/en/4-your-profile.md) | A visitor can tell who you are and what you do |
+| [5. Publish your first project](guides/en/5-first-public-project.md) | The checks pass, and it goes public only after you say yes |
+| [6. Daily digest and trying projects](guides/en/6-daily-digest.md) | You have received your first digest |
+| [7. Upkeep](guides/en/7-upkeep.md) | You have done one weekly checkup |
 
-遇到问题先看 [常见问题](教程/常见问题.md)。
+Stuck? See the [FAQ](guides/en/faq.md).
 
-## 平时可以直接这样说
+## Things you can simply say
 
-- “把这个文件夹存到我的 GitHub，先放私有。”
-- “存个档，备注：标题改好了。”
-- “昨天那一版更好，帮我找回来。”
-- “有人给我提了 Issue，用大白话告诉我他想要什么。”
-- “我想公开这个项目，先帮我检查。”
-- “给我的 GitHub 做个每周体检。”
+- "Save this folder to my GitHub. Keep it private for now."
+- "Save a version. Note: fixed the title."
+- "Yesterday's version was better. Bring it back."
+- "Someone opened an issue. Tell me in plain words what they want."
+- "I want to make this project public. Check it first."
+- "Give my GitHub its weekly checkup."
 
-## 哪些 AI 能用
+## Which AI can I use?
 
-能读写文件并连上 GitHub 的 AI 助手都适合。规则写在通用的 `AGENTS.md` 里，`CLAUDE.md` 和 `GEMINI.md` 只负责把 Claude Code 和 Gemini CLI 引到同一份规则。只能聊天、不能动手的 AI 也能用，不过要由你在网页上点按钮，它在旁边指路。
+Any AI agent that can read and write files and connect to GitHub, such as Claude, Codex, Gemini or Cursor. The rules live in `AGENTS.md`, a file many agents read automatically. A chat-only AI works too, but you will click the buttons while it tells you where they are.
 
-## 文件都是干什么的
+## What is in here
 
-| 位置 | 作用 |
+| File or folder | What it is for |
 |---|---|
-| `AGENTS.md` | AI 的工作规则 |
-| `教程/` | 给你看的步骤 |
-| `模板/` | 个人主页、项目说明书、日报等现成格式 |
-| `工具/寻宝.py` | 找出 GitHub 上最近热门和新出现的项目 |
-| `工具/我的主题.txt` | 你关心什么，写在这里 |
-| `工具/公开前检查.py` | 公开前查找密钥、邮箱、电脑路径等 |
-| `日报/` | 每天的寻宝日报 |
-| `示例/` | 一份虚构的日报，给你看看成品 |
+| `AGENTS.md` | The rules your AI follows ([Chinese version](AGENTS.zh-CN.md)) |
+| `CLAUDE.md`, `GEMINI.md` | Signposts. Claude Code and Gemini CLI look for a file with their own name first, so each of these has one line sending them to `AGENTS.md`. Leave them as they are |
+| `guides/` | Step-by-step guides for you, in English and Chinese |
+| `templates/` | Formats for a profile page, a project README and the digest |
+| `tools/radar.py` | Finds popular and new projects on GitHub |
+| `tools/topics.txt` | Where you write what you are interested in |
+| `tools/check_before_publish.py` | Looks for keys, emails, personal file paths and more before you publish |
+| `digests/` | Your daily digests |
+| `examples/` | A made-up digest, so you can see the result |
 
-两个工具都只需要 Python 3.9 或更新版本，不用装别的东西。
+Both tools need only Python 3.9 or later. There is nothing else to install.
 
-## 许可证
+## License
 
-[MIT](LICENSE)：可以随便用、随便改，保留许可证里的版权声明就行。
+[MIT](LICENSE). Use it and change it freely, as long as you keep the copyright notice.

@@ -11,7 +11,7 @@
 ## 让 AI 准备
 
 ```text
-我想公开“……”这个项目。请在一个全新的文件夹里准备，不要把 my-github 改成公开。照“模板/项目说明书.md”写 README，然后运行公开前检查，把结果和将要公开的文件清单用大白话告诉我。我同意之前，不要公开。
+我想公开“……”这个项目。请在一个全新的文件夹里准备，不要把 my-github 改成公开。照“templates/project-readme.md”写 README，然后运行公开前检查，把结果和将要公开的文件清单用大白话告诉我。我同意之前，不要公开。
 ```
 
 ## 你要看的六件事
@@ -42,6 +42,6 @@
 
 GitHub 默认会拦住一部分推送到公开仓库的密钥，但不是全部，不能只靠它。
 
-下一步：[每日寻宝和试用](6-每日寻宝和试用.md)。
+下一步：[每日寻宝和试用](6-daily-digest.md)。
 
 官方说明：[改变仓库可见范围](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility) · [许可证](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)

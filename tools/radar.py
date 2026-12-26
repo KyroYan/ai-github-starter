@@ -1,9 +1,12 @@
-"""寻宝日报的候选清单：GitHub 今日热门榜、最近 7 天新建的高星项目，以及你关心的主题。
+"""Candidates for the daily digest: today's trending repos, popular repos
+created in the last 7 days, and new repos on your own topics.
 
-只读公开网页和公开接口，不需要登录，只用 Python 标准库。
-用法：python 工具/寻宝.py              输出候选清单（JSON）
-      python 工具/寻宝.py 作者/项目    输出该项目的说明书开头和体检信息
-主题写在同一文件夹的“我的主题.txt”里。
+Reads public pages and APIs only. No sign-in, standard library only.
+
+    python tools/radar.py              list candidates as JSON
+    python tools/radar.py owner/repo   key facts and the start of its README
+
+Topics go in topics.txt, next to this file.
 """
 import concurrent.futures as cf
 import datetime as dt
@@ -16,12 +19,12 @@ import urllib.parse
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
-REPORTS = HERE.parent / "日报"
-TOPICS = HERE / "我的主题.txt"
-MAX_TOPICS = 6  # 未登录时 GitHub 每分钟只允许少量搜索，留一点余量
+REPORTS = HERE.parent / "digests"
+TOPICS = HERE / "topics.txt"
+MAX_TOPICS = 6  # GitHub allows only a few searches a minute without sign-in
 UA = {"User-Agent": "Mozilla/5.0 (compatible; repo-radar)"}
 API = "https://api.github.com"
-# 成人、破解和攻击类先粗筛掉，剩下的由写日报的 AI 再判断
+# Rough filter for adult, cracking and attack projects; the AI judges the rest
 BAD = re.compile(r"uncensored|nsfw|porn|hentai|girlfriend|jailbreak|18\+|破甲|破解|\bcrack|exploit|CVE-\d|pentest|渗透", re.I)
 
 
@@ -32,29 +35,29 @@ def get(url, headers=None):
 
 
 def topics():
-    """读出“名称 | 搜索词”，返回（可用的主题，有问题的行）。"""
+    """Read "name | search words" lines. Return (usable topics, problem lines)."""
     good, bad = {}, {}
     if not TOPICS.exists():
-        return good, {"我的主题.txt": "找不到这个文件"}
+        return good, {"topics.txt": "file not found"}
     for line in TOPICS.read_text(encoding="utf-8-sig").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
         name, _, query = (x.strip() for x in line.replace("｜", "|").partition("|"))
         if not name or not query:
-            bad[line] = "格式应为：名称 | 英文搜索词"
+            bad[line] = "expected: name | search words"
         elif len(good) >= MAX_TOPICS:
-            bad[name] = f"最多 {MAX_TOPICS} 个主题，这个没有搜索"
+            bad[name] = f"only {MAX_TOPICS} topics allowed, this one was not searched"
         else:
             good[name] = query
     return good, bad
 
 
 def seen(days=14):
-    """最近 days 天日报里推荐过的项目，用来去重。今天的不算，方便重跑。"""
+    """Repos recommended in the last `days` days. Today is left out so reruns work."""
     out = set()
     today = dt.date.today()
-    for f in REPORTS.glob("日报_*.md"):
+    for f in REPORTS.glob("digest_*.md"):
         m = re.search(r"(\d{4}-\d{2}-\d{2})", f.name)
         if not m:
             continue
@@ -83,7 +86,7 @@ def trending():
             "stars_today": int(g.group(1).replace(",", "")) if g else None,
         })
     if not items:
-        raise RuntimeError("热门榜页面读到了，但没有解析出项目，可能是网页改版")
+        raise RuntimeError("trending page loaded but no repos were found; its layout may have changed")
     return items
 
 
@@ -108,15 +111,15 @@ def overview():
     month = (dt.date.today() - dt.timedelta(days=30)).isoformat()
     mine, errors = topics()
     jobs = {
-        "今日热门榜": trending,
-        "近7天新建": lambda: search(f"created:>{week}", 25),
+        "trending_today": trending,
+        "new_last_7_days": lambda: search(f"created:>{week}", 25),
     }
     for name, query in mine.items():
-        jobs[f"近30天新建_{name}"] = lambda q=query: search(f"{q} in:name,description,topics created:>{month}", 8)
+        jobs[f"new_last_30_days: {name}"] = lambda q=query: search(f"{q} in:name,description,topics created:>{month}", 8)
     old = seen()
-    out = {"日期": dt.date.today().isoformat()}
+    out = {"date": dt.date.today().isoformat()}
     if not mine:
-        out["提醒"] = "还没有填写我的主题.txt，这次只有大众热门项目"
+        out["note"] = "topics.txt is empty, so these are only generally popular repos"
     with cf.ThreadPoolExecutor(4) as ex:
         futures = {k: ex.submit(f) for k, f in jobs.items()}
         for k, f in futures.items():
@@ -124,21 +127,21 @@ def overview():
                 out[k] = [x for x in f.result() if x["repo"].lower() not in old and not BAD.search(x["repo"] + " " + x["desc"])]
             except Exception as e:
                 errors[k] = str(e)
-    out["读取失败"] = errors
+    out["failed"] = errors
     return out
 
 
 def detail(repo):
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
-        raise SystemExit("格式应为 作者/项目")
+        raise SystemExit("expected owner/repo")
     try:
         try:
             r = json.loads(get(f"{API}/repos/{repo}"))
         except Exception:
-            # 有些云端环境只放行搜索接口，换一条路再试
+            # Some cloud environments allow only the search API
             r = raw_search(f"repo:{repo}", 1)[0]
     except Exception as e:
-        return {"repo": repo, "读取失败": str(e)}
+        return {"repo": repo, "failed": str(e)}
     info = {
         "repo": r["full_name"], "stars": r["stargazers_count"], "forks": r["forks_count"],
         "open_issues": r["open_issues_count"], "created": r["created_at"][:10],
@@ -152,7 +155,7 @@ def detail(repo):
             text = get(f"https://raw.githubusercontent.com/{repo}/HEAD/README.md")
         info["readme"] = text[:5000]
     except Exception as e:
-        info["readme"] = f"读不到说明书：{e}"
+        info["readme"] = f"could not read the README: {e}"
     return info
 
 

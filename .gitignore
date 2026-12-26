@@ -1,13 +1,13 @@
-# 密钥和本机设置
+# Keys and local settings
 .env
 .env.*
 *.pem
 *.key
 
-# 试用的陌生项目不存档
-下载项目/
+# Unfamiliar projects being tried out
+downloads/
 
-# 程序自动生成的文件
+# Generated files
 __pycache__/
 .venv/
 node_modules/

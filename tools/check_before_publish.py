@@ -1,8 +1,13 @@
-"""公开前检查：在文件夹和它的存档历史里，找密钥、邮箱、电脑路径、手机号和大文件。
+"""Look for keys, emails, personal paths, phone numbers and large files in a
+folder and its Git history before you publish it.
 
-只读不改，不联网，只用 Python 标准库。
-用法：python 工具/公开前检查.py 要公开的文件夹
-没有发现问题不等于绝对安全：真实姓名、公司信息、图片里的内容，要自己看。
+Changes nothing, never goes online, standard library only.
+
+    python tools/check_before_publish.py FOLDER
+
+A clean result is not a guarantee: check names, company information and
+pictures yourself. Phone numbers are matched for mainland China and for
+international numbers written with a leading +.
 """
 import os
 import pathlib
@@ -11,14 +16,14 @@ import subprocess
 import sys
 
 RULES = {
-    "密钥": re.compile(
+    "key": re.compile(
         r"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}"
         r"|AIza[\w-]{35}|xox[abprs]-[\w-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----"),
-    "疑似密码": re.compile(
+    "possible password": re.compile(
         r"(?i)(?:password|passwd|secret|token|api_?key|密码|密钥)[\"']?\s*[:=：]\s*[\"']?[^\s\"'<>（）()]{8,}(?=[\s\"'<>）)]|$)"),
-    "邮箱": re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}"),
-    "电脑路径": re.compile(r"[A-Za-z]:\\{1,2}Users\\{1,2}[^\\\s]+|/(?:Users|home)/[\w.-]+"),
-    "手机号": re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)"),
+    "email": re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}"),
+    "personal path": re.compile(r"[A-Za-z]:\\{1,2}Users\\{1,2}[^\\\s]+|/(?:Users|home)/[\w.-]+"),
+    "phone number": re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)|(?<![\w+])\+[1-9]\d{0,2}[ -]?(?:\(?\d{1,4}\)?[ -]?){2,4}\d{2,4}(?!\w)"),
 }
 SAFE_EMAIL = re.compile(r"(?i)noreply|@(?:[\w-]+\.)*example\.(?:com|org|net)$|^git@github\.com$")
 RISKY_NAME = re.compile(r"(?i)^\.env(?!\.example$)(\..+)?$|\.(?:pem|key|pfx|p12|kdbx)$|^id_(?:rsa|ed25519)$")
@@ -29,12 +34,12 @@ BIG = 50 * 1024 * 1024
 def scan(text):
     for kind, rule in RULES.items():
         for m in rule.finditer(text):
-            if kind != "邮箱" or not SAFE_EMAIL.search(m.group()):
+            if kind != "email" or not SAFE_EMAIL.search(m.group()):
                 yield kind, m.group(), m.start()
 
 
 def mask(s):
-    """只显示开头几个字，避免检查结果本身泄露内容。"""
+    """Show only the start, so the report itself leaks nothing."""
     return s[:6] + "…"
 
 
@@ -46,10 +51,10 @@ def check_files(root):
             p = pathlib.Path(folder, name)
             rel = p.relative_to(root)
             if RISKY_NAME.search(name):
-                found.append(f"[敏感文件] {rel}")
+                found.append(f"[sensitive file] {rel}")
             try:
                 if p.stat().st_size > BIG:
-                    found.append(f"[大文件] {rel}，超过 50 MB")
+                    found.append(f"[large file] {rel} is over 50 MB")
                     unread.append(str(rel))
                     continue
                 data = p.read_bytes()
@@ -62,7 +67,7 @@ def check_files(root):
             text = data.decode("utf-8", "replace")
             for kind, value, pos in scan(text):
                 line = text.count("\n", 0, pos) + 1
-                found.append(f"[{kind}] {rel} 第 {line} 行：{mask(value)}")
+                found.append(f"[{kind}] {rel} line {line}: {mask(value)}")
     return found, unread
 
 
@@ -71,46 +76,46 @@ def git(root, *args):
 
 
 def check_history(root):
-    """返回（发现的问题，说明）。旧存档会跟着仓库一起公开，所以也要查。"""
+    """Return (findings, note). Old versions become public with the repo, so check them too."""
     if not (root / ".git").exists():
-        return [], "这个文件夹没有自己的存档历史，只查了当前文件。"
+        return [], "This folder has no Git history of its own, so only the current files were checked."
     try:
         if not git(root, "rev-list", "--all", "-n", "1").strip():
-            return [], "还没有存过档，只查了当前文件。"
+            return [], "Nothing has been committed yet, so only the current files were checked."
         found = set()
         for mail in set(git(root, "log", "--all", "--format=%ae%n%ce").split()):
             if not SAFE_EMAIL.search(mail):
-                found.add(f"[存档邮箱] 存档记录里带着邮箱：{mask(mail)}")
+                found.add(f"[commit email] commits carry this email: {mask(mail)}")
         for name in set(git(root, "-c", "core.quotepath=off", "log", "--all", "--name-only", "--format=").splitlines()):
             if RISKY_NAME.search(name.rsplit("/", 1)[-1]):
-                found.add(f"[历史敏感文件] 存档里有过：{name}")
+                found.add(f"[sensitive file in history] {name}")
         log = git(root, "log", "--all", "-p", "--no-color", "--no-ext-diff", "--format=%B")
-        log = re.sub(r"(?m)^[+-]", "", log)  # 去掉差异标记，免得和内容连在一起被误认
+        log = re.sub(r"(?m)^[+-]", "", log)  # drop diff markers so they do not join the content
         for kind, value, _ in scan(log):
-            found.add(f"[历史里的{kind}] {mask(value)}")
-        return sorted(found), "存档历史也查过了。"
+            found.add(f"[{kind} in history] {mask(value)}")
+        return sorted(found), "The Git history was checked too."
     except (OSError, subprocess.CalledProcessError):
-        return ["[没查成] 读不了存档历史，请先解决再公开"], "存档历史没有查成。"
+        return ["[not checked] could not read the Git history; fix this before publishing"], "The Git history was NOT checked."
 
 
 def main():
     if len(sys.argv) != 2:
-        raise SystemExit("用法：python 工具/公开前检查.py 要公开的文件夹")
+        raise SystemExit("usage: python tools/check_before_publish.py FOLDER")
     root = pathlib.Path(sys.argv[1]).resolve()
     if not root.is_dir():
-        raise SystemExit(f"找不到文件夹：{root}")
+        raise SystemExit(f"folder not found: {root}")
     found, unread = check_files(root)
     old, note = check_history(root)
     found += old
     for line in found:
         print(line)
     if unread:
-        print("\n这些文件脚本读不了，请自己打开看：")
+        print("\nCould not read these files. Open them yourself:")
         for name in unread:
             print("  " + name)
     print(f"\n{note}")
-    print(f"发现 {len(found)} 处要确认。" if found else "没有发现明显问题。")
-    print("真实姓名、公司信息、个人近况和图片内容，脚本查不出来，请再看一遍。")
+    print(f"{len(found)} thing(s) to review." if found else "No obvious problems found.")
+    print("This script cannot spot real names, company information, personal news or what is in pictures. Read everything once more.")
     return 1 if found else 0
 
 

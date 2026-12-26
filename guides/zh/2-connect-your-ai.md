@@ -1,6 +1,6 @@
 # 2. 让 AI 连上 GitHub
 
-开始前，你应该已经有了自己的私有仓库 `my-github`。还没有的话，先做 [首页的第 2 步](../README.md#开始三步)。
+开始前，你应该已经有了自己的私有仓库 `my-github`。还没有的话，先做 [首页的第 2 步](../../README.zh-CN.md#开始三步)。
 
 ## 选一条路
 
@@ -56,7 +56,7 @@ gh repo clone 你的用户名/my-github
 
 ## C. 手动操作
 
-把 [AGENTS.md](../AGENTS.md) 的内容整段发给 AI，再说：“你不能直接操作我的 GitHub，请一步一步告诉我在网页上点哪里。”
+把 [AGENTS.md](../../AGENTS.zh-CN.md) 的内容整段发给 AI，再说：“你不能直接操作我的 GitHub，请一步一步告诉我在网页上点哪里。”
 
 在仓库页面点 **Add file**，可以新建或上传文件；打开一个文件后点铅笔图标，可以修改。改完点 **Commit changes**，就是存档。
 
@@ -81,6 +81,6 @@ gh repo clone 你的用户名/my-github
 3. 回到 AI 那边刷新，或新建一个对话。
 4. 还是不行，检查 GitHub 网页上登录的是不是同一个账号。
 
-下一步：[存第一个档，再回档一次](3-存档和回档.md)。
+下一步：[存第一个档，再回档一次](3-save-and-undo.md)。
 
 官方说明：[Claude Code 云端](https://code.claude.com/docs/en/web-quickstart) · [Codex 云端](https://learn.chatgpt.com/docs/environments/cloud-environments) · [GitHub CLI](https://docs.github.com/en/github-cli/github-cli/quickstart)

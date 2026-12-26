@@ -5,7 +5,7 @@
 ## 让 AI 写草稿
 
 ```text
-请照“模板/个人主页.md”问我几个问题，帮我写一份个人主页草稿，先存在 my-github 里，不要公开。
+请照“templates/profile.md”问我几个问题，帮我写一份个人主页草稿，先存在 my-github 里，不要公开。
 ```
 
 你来决定写什么。真实姓名、公司、学校、住处、手机号和私人邮箱，都不是必填的。
@@ -27,6 +27,6 @@
 
 有了公开项目之后，在主页点 **Customize your pins**，最多能置顶六个。先放一两个讲得清楚的，比放六个空的好。
 
-下一步：[公开第一个项目](5-公开第一个项目.md)。
+下一步：[公开第一个项目](5-first-public-project.md)。
 
 官方说明：[个人主页说明](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme) · [置顶](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/pinning-items-to-your-profile)
