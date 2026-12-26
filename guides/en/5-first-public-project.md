@@ -27,11 +27,14 @@ A **license** says what others may do with your work. Without one, all rights ar
 
 ## Go public
 
-Create it as private, look at the page yourself, and then make it public:
+Put it in its own private repository first, look at the page yourself, and then make it public:
 
-Repository page → **Settings** → **Danger Zone** at the bottom → **Change visibility** → follow the prompts.
+1. Open https://github.com/new , name the project, choose **Private**, turn on **Add README**, and click **Create repository**.
+2. If your AI can only enter the repositories you chose, add this one to the list. See [the last section of Guide 2](2-connect-your-ai.md#if-your-ai-cant-see-the-repository).
+3. Tell your AI: "Put the prepared files into this new repository. Keep it private." Then open the page and read it through.
+4. When you're happy, go to the repository page → **Settings** → **Danger Zone** at the bottom → **Change visibility** → follow the prompts.
 
-Or tell your AI: "I've checked it and I agree to make this repository public."
+For the last step you can also tell your AI: "I've checked it and I agree to make this repository public."
 
 Afterwards, click the gear next to **About** on the right of the repository page. Add a one-line description and a few topics so people can find it.
 
